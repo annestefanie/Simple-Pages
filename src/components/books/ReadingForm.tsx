@@ -29,19 +29,21 @@ export function ReadingForm({ isReadingFormOpen, onClose }: ReadingFormProps) {
     setShowSaveAlert(true);
   }
 
+  if (!isReadingFormOpen) return null;
+
   return (
     <>
-      <section className="fixed inset-0 w-full h-full bg-black/30 flex flex-col items-center justify-center backdrop-blur-xs backdrop-brightness-120 overflow-y-scroll">
-        <div className="relative w-full h-full flex flex-col items-center justify-center top-30">
+      <section className="fixed inset-0 z-50 w-full h-full bg-black/30 flex items-center justify-center p-4 backdrop-blur-xs backdrop-brightness-120 overflow-y-auto">
+        <div className="relative w-full max-w-110 flex flex-col items-center justify-center">
           <FakeNav
             icon={createIcon}
             text="ADD YOUR OWN BOOK"
             isOpen={isReadingFormOpen}
             onClose={onClose}
             color="bg-rose"
-            width="w-110"
+            width="w-full"
           />
-          <div className=" flex flex-col items-center justify-center gap-3 p-2 pb-10 bg-white w-110 border-1 border-t-0 rounded-xl rounded-t-none">
+          <div className="flex flex-col items-center justify-center gap-3 p-2 pb-10 bg-white w-full border border-t-0 rounded-xl rounded-t-none">
             <div className="flex w-full justify-between p-2">
               {currentStep !== 1 && (
                 <button onClick={back} className="flex items-center gap-3">

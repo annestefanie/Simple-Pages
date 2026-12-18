@@ -14,8 +14,6 @@ interface ClockProps {
 }
 
 export function Clock({ isClockOpen, onClose }: ClockProps) {
-  if (!isClockOpen) return null;
-
   const [isChoosingOpen, setIsChoosingOpen] = useState(true);
   const [isClockTypeOpen, setIsClockTypeOpen] = useState(false);
   const [clockType, setClockType] = useState<ClockType>("stopwatch");
@@ -31,9 +29,12 @@ export function Clock({ isClockOpen, onClose }: ClockProps) {
     setClockType("stopwatch");
   }
 
+  if (!isClockOpen) return null;
+
   return (
     <>
-      <section className="fixed inset-50 h-120 w-100 bg-white border-1 rounded-xl flex flex-col justify-center ">
+      <section className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center p-4 backdrop-blur-xs backdrop-brightness-120">
+      <div className="relative h-120 w-full max-w-100 bg-white border rounded-xl flex flex-col justify-center">
         <FakeNav
           icon={clockIcon}
           text="CLOCK"
@@ -71,7 +72,7 @@ export function Clock({ isClockOpen, onClose }: ClockProps) {
 
           {isClockTypeOpen && (
             <>
-              <div className="flex gap-2 items-start absolute z-100 top-18">
+              <div className="flex gap-2 items-start absolute z-10 top-18">
                 <button onClick={openChoosing}>
                   <img className="w-6" src={returnIcon} alt="return" />
                 </button>
@@ -140,6 +141,7 @@ export function Clock({ isClockOpen, onClose }: ClockProps) {
             </div>
           )}
         </div>
+      </div>
       </section>
     </>
   );
