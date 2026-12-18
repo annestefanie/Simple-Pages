@@ -34,7 +34,7 @@ export function AuthPage() {
                                 <InputField type="password" placeholder="Confirm Password"></InputField>
                             )}
 
-                            <button onClick={() => navigate("./app")} type="button" 
+                            <button onClick={() => navigate("/app")} type="button" 
                                 className='w-full bg-amber border-1 border-foreground rounded-md p-2 cursor-pointer'>
                                     <strong>GO</strong>
                             </button>
