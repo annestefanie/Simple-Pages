@@ -3,7 +3,7 @@
 A reading-tracker web app where users can organize the books they are reading, keep a list of favorites and time their reading sessions.
 
 > **Project status: 🚧 work in progress.**
-> The interface for the main screens is built, but there is no backend yet: data shown in the app is hardcoded and nothing is persisted. See [Current Status](#current-status) for details.
+> The interfaces are being build, but there is no backend yet: data shown in the app is hardcoded and nothing is persisted. See [Current Status](#current-status) for details.
 
 ## Table of Contents
 
